@@ -27,11 +27,14 @@ ENTRY = (
 
 def validate_entry(text: str) -> str:
     """Gate check: entry must be 1-200 characters, a single line with no
-    leading/trailing whitespace, and not only whitespace."""
+    leading/trailing whitespace, not only whitespace, predict 2027, and be
+    a single sentence ending with a period."""
     assert 1 <= len(text) <= 200, "entry must be 1-200 characters"
     assert text.strip(), "entry must not be only whitespace"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert text == text.strip(), "entry must not have leading/trailing whitespace"
+    assert "2027" in text, "entry must predict 2027"
+    assert text.endswith("."), "entry must be a single sentence ending with a period"
     return text
 
 
